@@ -114,7 +114,8 @@
       <h2>When Google says it can’t open the approval link</h2>
       <ol>
         <li>Open a private browser window and sign in only with the Google account that received the request. Google Apps Script web apps do not support multiple signed-in Google accounts.</li>
-        <li>Open the approval link from the latest email for that same request. If Google still can’t open it, leave the response pending and report the exact error text with the test time. A Sheet sync can only write a decision that was already submitted.</li>
+        <li>In that window, <a href="https://script.google.com/macros/s/AKfycbwZcszAG9R0zgtyv4L41vsqaWf-8LIaS6gDnm0LGLRkXm4JLOU_YZuhvm7AjcepFyLO/exec" target="_blank" rel="noopener noreferrer">check access to the FormFlow reviewer page</a>. The check opens without a request. If you see “Invalid approval link. No approval ID provided.”, you reached FormFlow. If Google shows a sign-in or access error instead, include that detail when reporting the problem.</li>
+        <li>Return to the latest email for the same request and open its decision link. The access check leaves the request pending. After submitting a decision, check the status on the original response row. A Sheet sync can only write a decision that was already submitted.</li>
       </ol>
       <p>Keep the approval URL and any token private. If you include a screenshot, hide the address bar, email addresses, and response data.</p>
       <p><a href="https://developers.google.com/apps-script/guides/projects#fix_issues_with_multiple_google_accounts">Google’s account troubleshooting</a> · <a href="../setup-help.html?product=FormFlow&amp;source=formflow-approval-link#request">Report a blocked approval link</a></p>
