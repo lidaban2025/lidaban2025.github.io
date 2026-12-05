@@ -12,17 +12,28 @@ const worker = fs.readFileSync(path.join(root, "worker.js"), "utf8");
 const formflowInstall = "https://workspace.google.com/marketplace/app/formflow_approval_workflow_for_google_fo/1082615279531?utm_source=formsuite&amp;utm_medium=homepage&amp;utm_campaign=formflow_install&amp;utm_content=hero_install";
 const choiceInstall = "https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&amp;utm_medium=homepage&amp;utm_campaign=choice_sync_install&amp;utm_content=hero_install";
 
-test("homepage promotes FormFlow and Choice Sync with real Marketplace figures", () => {
-  assert.match(homepage, /Approval workflows and Sheets-backed choices for Google Forms/);
+test("homepage promotes FormFlow, Choice Sync, and FormGuard with Marketplace figures checked 5 December 2026", () => {
+  assert.match(homepage, /FormFlow, Choice Sync, and FormGuard for Google Forms/);
   assert.match(homepage, /1,000\+ installs/);
-  assert.match(homepage, /772 installs/);
+  assert.match(homepage, /912 installs/);
+  assert.match(homepage, /107 installs/);
+  assert.match(homepage, /No reviews/);
+  assert.match(homepage, /5 December 2026/);
   assert.match(homepage, /4\.0/);
   assert.match(homepage, /2 reviews/);
+  assert.match(homepage, /Marketplace listing currently describes FormFlow as free of charge/);
+  assert.match(homepage, /does not reserve seats/);
+  assert.match(homepage, /not a reservation/);
+  assert.match(homepage, /formguard_response_limits_for_google_for\/410120194423/);
+  assert.match(homepage, /prod_1L2qMZQ4IJ8OZVbeBOTuDT/);
+  assert.match(homepage, /prod_7ikdjfgEZDpTnU8zdTAw7j/);
+  assert.match(homepage, /prod_2gxDNhpOoiAHeOk1OT5QaR/);
   assert.match(homepage, new RegExp(formflowInstall.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(homepage, new RegExp(choiceInstall.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(homepage, /formranger\/test-google-forms-dynamic-choices-before-launch\.html\?utm_source=formsuite&amp;utm_medium=homepage&amp;utm_campaign=choice_sync_copied_form_first_success/);
   assert.match(homepage, /href="more-tools\.html"/);
   assert.doesNotMatch(homepage, /OAuth verified by Google/i);
+  assert.doesNotMatch(homepage, /checkout is paused|Get early access|not the homepage products/i);
   assert.doesNotMatch(homepage, /formnotifier|formcopy|formmerge|docforge|FormNotifier|FormCopy|FormMerge|DocForge/i);
 });
 

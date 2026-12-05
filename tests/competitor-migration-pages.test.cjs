@@ -23,7 +23,7 @@ const pages = [
   {
     file: "formranger/choicetide-alternative-google-forms.html",
     campaign: "choice_sync_install",
-    terms: ["Preflight", "exact added/removed/unchanged diff", "Choice Hygiene", "drive.file", "Five bounded recovery versions", "not affiliated", "100 syncs/month", "3 linked questions", "$29/year", "checkout is paused", "support@formsuite.dev", "FAQPage"]
+    terms: ["Preflight", "exact added/removed/unchanged diff", "Choice Hygiene", "drive.file", "Five bounded recovery versions", "not affiliated", "100 syncs/month", "3 linked questions", "$29/year", "renews automatically", "support@formsuite.dev", "FAQPage"]
   },
   {
     file: "formranger/formranger-alternative-google-forms.html",
