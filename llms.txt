@@ -1,15 +1,18 @@
 # FormSuite
 
-FormSuite publishes Google Workspace add-ons for Google Forms. The homepage features two add-ons with Marketplace traction:
+FormSuite publishes Google Workspace add-ons for Google Forms. The homepage features three add-ons. Marketplace figures below were checked on 5 December 2026:
 
-- FormFlow: approval workflow for Google Forms. A reviewer gets an email and the decision is written to the linked Google Sheet. 1,000+ installs. https://formsuite.dev/formflow/
-- Choice Sync (pages live under /formranger/): updates Google Forms dropdown, multiple-choice, checkbox, and grid choices from a Google Sheets column after preflight and an exact diff. 772 installs. 4.0 rating from 2 reviews. https://formsuite.dev/formranger/
+- FormFlow: approval workflow for Google Forms. One reviewer gets an email and the decision is written to the linked Google Sheet. 1,000+ installs. It is not an enterprise procurement or compliance suite. The Marketplace listing currently describes FormFlow as free of charge. https://formsuite.dev/formflow/
+- Choice Sync (pages live under /formranger/): updates Google Forms dropdown, multiple-choice, checkbox, and grid choices from a Google Sheets column after preflight and an exact diff. 912 installs. 4.0 rating from 2 reviews. Owner-time only. It does not reserve seats or filter choices while someone is filling out the form. https://formsuite.dev/formranger/
+- FormGuard: per-choice quotas, close messages, and owner alerts. 107 installs. No reviews. Quotas apply after submit, and concurrent submissions can exceed a quota. It is not a reservation system, an inventory lock, or a guarantee of zero overbooking. https://formsuite.dev/formguard/
 
-Do not describe either add-on as OAuth verified by Google. Do not invent prices or limits that are not on the pages below.
+Do not describe any add-on as OAuth verified by Google. Do not invent prices, ratings, install counts, or limits that are not on the pages below.
 
-FormFlow Free: 50 approval flow runs per month, up to 5 approval levels, unlimited approvers and requesters. Pro: $79/year per admin, unlimited flow runs, up to 5 levels, unlimited approvers. No per-approver fees.
+FormFlow Free: 50 approval flow runs per month, up to 5 approval levels, unlimited approvers and requesters. Pro: $79/year per admin, unlimited flow runs, up to 5 levels, unlimited approvers. No per-approver fees. The Marketplace listing currently describes FormFlow as free of charge. Complete one copied-form approval first, and confirm the installed version supports activation before paying. Pro checkout: https://www.creem.io/payment/prod_1L2qMZQ4IJ8OZVbeBOTuDT
 
-Choice Sync Free: 100 syncs per calendar month, up to 3 linked questions. Pro: $29/year, unlimited syncs and linked questions. Direct Pro checkout is paused pending public-version activation confirmation; email support@formsuite.dev to confirm upgrade availability before paying. Google service quotas still apply.
+Choice Sync Free: 100 syncs per calendar month, up to 3 linked questions. Pro: $29/year, unlimited syncs and linked questions. Pro renews automatically each year until cancelled from the Creem receipt. Buy at https://www.creem.io/payment/prod_7ikdjfgEZDpTnU8zdTAw7j, then activate with the license key emailed after payment. Test on a copied form first. For activation help, email support@formsuite.dev. Do not send the full license key. Google service quotas still apply.
+
+FormGuard Free: up to 3 configured forms, 1 quota question per form, manual close and reopen, a custom closed message, and an owner email alert when the form closes. Pro: $29 once for 12 months, with no automatic renewal. Pro is available at https://www.creem.io/payment/prod_2gxDNhpOoiAHeOk1OT5QaR. Activate with the license key emailed after payment. Test on a copied form first. School and district plans: https://formsuite.dev/formguard/schools.html
 
 Production site:
 
@@ -20,6 +23,7 @@ https://formsuite.dev/
 - FormSuite homepage: https://formsuite.dev/
 - FormFlow: https://formsuite.dev/formflow/
 - Choice Sync: https://formsuite.dev/formranger/
+- FormGuard: https://formsuite.dev/formguard/
 - Install: https://formsuite.dev/install.html
 - Pricing: https://formsuite.dev/pricing.html
 - FormFlow first-run checklist: https://formsuite.dev/formflow/test-google-forms-approval-workflow-before-launch.html
@@ -28,9 +32,8 @@ https://formsuite.dev/
 
 ## Other published add-ons
 
-These are not featured on the homepage. FormCopy is retired and not listed.
+These are not featured on the homepage. FormCopy is retired and not listed. FormGuard is a homepage add-on and is not in this list.
 
-- FormGuard: response limits, close dates, and choice quotas.
 - FormNotifier: Google Forms confirmation emails and owner notifications.
 - FormMerge: operational email from Google Sheets rows.
 - DocForge: Google Docs and PDFs from Google Sheets rows.
@@ -83,7 +86,7 @@ FormFlow focuses on small Google Forms approval workflows: select the linked res
 - Privacy: https://formsuite.dev/privacy.html
 - Terms: https://formsuite.dev/terms.html
 
-Last updated: 2026-11-01
+Last updated: 2026-12-05
 
 ## New landing pages (2026-09)
 

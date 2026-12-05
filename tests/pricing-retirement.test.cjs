@@ -20,14 +20,15 @@ for (const file of ["index.html", "pricing.html", "llms.txt", "formflow/index.ht
 }
 
 for (const file of ["index.html", "pricing.html", "llms.txt", "formranger/index.html", "formranger/choice-sync.html", "formranger/support.html", "formranger/choice-eliminator-alternative-google-forms.html"]) {
-  test(file + " publishes Choice Sync limits and preserves the checkout pause", () => {
+  test(file + " publishes Choice Sync limits and the official Pro checkout", () => {
     const text = read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
       .replace(/<!-- TODO: replace VIDEO_ID when (?:FormFlow approve-by-email|Choice Sync shorter promo) demo is published -->/g, "");
     assert.ok(text.includes(choicePricing));
-    assert.match(text, /checkout is paused/i);
+    assert.match(text, /renews automatically/i);
+    assert.match(text, /prod_7ikdjfgEZDpTnU8zdTAw7j/);
     assert.match(text, /support@formsuite\.dev/);
+    assert.doesNotMatch(text, /checkout is paused|Get early access/i);
     assert.doesNotMatch(text, /free during (the )?(public )?launch|Free launch|early-bird pricing|proposed Pro|TODO[^\n]*(Choice Sync|100 manual)/i);
-    assert.doesNotMatch(text, /href=["']https?:\/\/[^"']*(?:checkout|buy\.creem)/i);
   });
 }
 
@@ -48,17 +49,30 @@ for (const file of ["index.html", "pricing.html", "formflow/index.html", "formra
     const apps = applications(file);
     assert.ok(apps.length > 0);
     for (const app of apps) {
-      const isFlow = app.name === "FormFlow";
       assert.equal(app.offers.length, 2);
       const free = app.offers.find((offer) => offer.name === "Free");
       const pro = app.offers.find((offer) => offer.name === "Pro");
       assert.equal(free.price, "0");
-      assert.equal(pro.price, isFlow ? "79" : "29");
       assert.equal(free.priceCurrency, "USD");
       assert.equal(pro.priceCurrency, "USD");
-      assert.match(free.description, isFlow ? /50 approval flow runs per month.*5 approval levels.*unlimited approvers and requesters/ : /100 syncs per calendar month.*3 linked questions/);
-      assert.match(pro.description, isFlow ? /\$79\/year per admin.*Unlimited flow runs.*5 levels.*unlimited approvers.*No per-approver fees/ : /\$29\/year.*Unlimited syncs and linked questions.*checkout is paused/);
-      assert.equal(pro.url, "https://formsuite.dev/pricing.html");
+      if (app.name === "FormFlow") {
+        assert.equal(pro.price, "79");
+        assert.match(free.description, /50 approval flow runs per month.*5 approval levels.*unlimited approvers and requesters/);
+        assert.match(pro.description, /\$79\/year per admin.*Unlimited flow runs.*5 levels.*unlimited approvers.*No per-approver fees/);
+        assert.match(pro.description, /Marketplace listing currently describes FormFlow as free of charge/);
+        assert.equal(pro.url, "https://www.creem.io/payment/prod_1L2qMZQ4IJ8OZVbeBOTuDT");
+      } else if (app.name === "FormGuard") {
+        assert.equal(pro.price, "29");
+        assert.match(free.description, /3 configured forms/);
+        assert.match(pro.description, /\$29 once for 12 months, no automatic renewal/);
+        assert.equal(pro.url, "https://www.creem.io/payment/prod_2gxDNhpOoiAHeOk1OT5QaR");
+      } else {
+        assert.equal(pro.price, "29");
+        assert.match(free.description, /100 syncs per calendar month.*3 linked questions/);
+        assert.match(pro.description, /\$29\/year.*Unlimited syncs and linked questions/);
+        assert.doesNotMatch(pro.description, /checkout is paused/i);
+        assert.equal(pro.url, "https://www.creem.io/payment/prod_7ikdjfgEZDpTnU8zdTAw7j");
+      }
     }
   });
 }
