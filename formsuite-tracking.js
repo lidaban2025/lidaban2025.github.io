@@ -154,6 +154,17 @@
 
   function pageViewEvent() {
     var path = window.location.pathname.toLowerCase();
+    // Workers may serve an .html document at its extensionless address.
+    // Only classify that alias when the page itself confirms the match.
+    if (!path.endsWith("/") && !path.endsWith(".html")) {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical && canonical.href) {
+        var documentUrl = new URL(canonical.href, window.location.href);
+        if (documentUrl.origin === window.location.origin && documentUrl.pathname.toLowerCase() === path + ".html") {
+          path += ".html";
+        }
+      }
+    }
     if (path === "/" || path === "/index.html") {
       return "homepage_view";
     }
@@ -394,6 +405,7 @@
     var pagePath = window.location.pathname;
     var isTest = navigator.webdriver === true || new URLSearchParams(window.location.search).has("qa");
     function countInstallEvent(name, listing) {
+      if (!name) return;
       var record = {
         event: name,
         product: productFromPath(pagePath),

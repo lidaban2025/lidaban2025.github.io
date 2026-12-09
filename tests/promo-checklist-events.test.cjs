@@ -39,6 +39,31 @@ function checkbox() {
   return { checked: false, dataset: {}, listeners: {}, addEventListener(type, handler) { this.listeners[type] = handler; } };
 }
 
+test("clean URLs count the matching canonical document and ignore the homepage fallback", () => {
+  const code = fs.readFileSync(path.join(root, "formsuite-tracking.js"), "utf8");
+  for (const [page, canonical, expected] of [
+    ["/formguard/schools", "/formguard/schools.html", "seo_page_view"],
+    ["/install", "/install.html", "install_center_view"],
+    ["/choose-google-workspace-addon", "/choose-google-workspace-addon.html", "chooser_view"],
+    ["/formguard/unlisted", "/", null],
+    ["/formguard/schools", "https://other.example/formguard/schools.html", null],
+  ]) {
+    const location = new URL(page, "https://formsuite.dev");
+    const events = [];
+    const window = { location, fetch(url, options) {
+      events.push(JSON.parse(options.body).event);
+      return Promise.resolve();
+    } };
+    const document = {
+      currentScript: { dataset: { installCountsOnly: "true", endpoint: "/counter" } },
+      querySelector: () => ({ href: new URL(canonical, location).href }),
+      addEventListener() {}
+    };
+    vm.runInNewContext(code, { window, document, navigator: {}, URL, URLSearchParams });
+    assert.deepEqual(events, expected ? [expected] : [], page);
+  }
+});
+
 for (const ready of [true, false]) {
   test("FormFlow completion requires all checks and supports " + (ready ? "ready tracking" : "queued tracking"), () => {
     const events = [];
