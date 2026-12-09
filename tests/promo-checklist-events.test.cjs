@@ -5,6 +5,36 @@ const test = require("node:test");
 const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 
+test("school page counts its listing click without reading storage or forwarding inbound attribution", () => {
+  const events = [];
+  const location = new URL("https://formsuite.dev/formguard/schools.html?qa=1&utm_source=private");
+  const window = { location, fetch(url, options) {
+    assert.equal(options.credentials, "omit");
+    assert.equal(options.referrerPolicy, "no-referrer");
+    events.push(JSON.parse(options.body));
+    return Promise.resolve();
+  } };
+  let listener;
+  const document = { currentScript: { dataset: { installCountsOnly: "true", endpoint: "/counter" } },
+    addEventListener(type, fn) { if (type === "click") listener = fn; } };
+  const context = { window, document, navigator: {}, URL, URLSearchParams };
+  const code = fs.readFileSync(path.join(root, "formsuite-tracking.js"), "utf8");
+  vm.runInNewContext(code, context);
+  const click = href => listener({ target: { closest: () => ({ href }) } });
+  click("https://formsuite.dev/formguard/workshop-signup-google-forms.html#test-session-quota");
+  click("https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_content=school_intro");
+  assert.deepEqual(events.map(e => e.event), ["seo_page_view", "marketplace_cta_click"]);
+  assert.equal(events[1].destination_utm_content, "school_intro");
+  assert.equal(events[1].source, "codex_smoke_test");
+  assert.doesNotMatch(JSON.stringify(events), /private|session_id|visitor_id|referrer_path/);
+  for (const navigator of [{ doNotTrack: "1" }, { globalPrivacyControl: true }]) {
+    listener = undefined;
+    vm.runInNewContext(code, { ...context, navigator });
+    assert.equal(listener, undefined);
+    assert.equal(events.length, 2);
+  }
+});
+
 function checkbox() {
   return { checked: false, dataset: {}, listeners: {}, addEventListener(type, handler) { this.listeners[type] = handler; } };
 }

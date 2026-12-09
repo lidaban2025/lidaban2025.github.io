@@ -387,6 +387,42 @@
     }
   }
 
+  // School pilot pages use only the two aggregate events needed for the install funnel.
+  // Keep these pages out of the standard visitor/session and third-party analytics path.
+  if (script && script.dataset && script.dataset.installCountsOnly === "true") {
+    if (!endpoint || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+    var pagePath = window.location.pathname;
+    var isTest = navigator.webdriver === true || new URLSearchParams(window.location.search).has("qa");
+    function countInstallEvent(name, listing) {
+      var record = {
+        event: name,
+        product: productFromPath(pagePath),
+        page: pagePath,
+        path: pagePath,
+        source: isTest ? "codex_smoke_test" : "formsuite.dev",
+        target_type: listing ? "marketplace" : "page"
+      };
+      if (listing) {
+        record.destination_host = listing.hostname;
+        record.destination_path = listing.pathname;
+        record.destination_utm_campaign = listing.searchParams.get("utm_campaign");
+        record.destination_utm_content = listing.searchParams.get("utm_content");
+      }
+      window.fetch(endpoint, {
+        method: "POST", mode: "no-cors", keepalive: true, credentials: "omit",
+        referrerPolicy: "no-referrer", body: JSON.stringify(record)
+      }).catch(function () {});
+    }
+    countInstallEvent(pageViewEvent());
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest("a[href]");
+      if (!link) return;
+      var listing = new URL(link.href, window.location.href);
+      if (targetType(listing) === "marketplace") countInstallEvent("marketplace_cta_click", listing);
+    }, { capture: true });
+    return;
+  }
+
   window.FormSuiteTrack = {
     event: function (name, data) {
       send(name, data || {});
