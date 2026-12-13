@@ -541,12 +541,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://formsuite.dev/formranger/form-ranger-vs-dynamic-fields-vs-formfacade.html</loc>
-    <lastmod>2026-08-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://formsuite.dev/formranger/populate-google-forms-multiple-choice-from-google-sheets.html</loc>
     <lastmod>2026-06-10</lastmod>
   </url>
@@ -639,12 +633,6 @@
   <url>
     <loc>https://formsuite.dev/install.html</loc>
     <lastmod>2026-11-01</lastmod>
-  </url>
-  <url>
-    <loc>https://formsuite.dev/seo-rapid-index-checker/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://formsuite.dev/choose-google-workspace-addon.html</loc>

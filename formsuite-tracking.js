@@ -160,7 +160,7 @@
       var canonical = document.querySelector('link[rel="canonical"]');
       if (canonical && canonical.href) {
         var documentUrl = new URL(canonical.href, window.location.href);
-        if (documentUrl.origin === window.location.origin && documentUrl.pathname.toLowerCase() === path + ".html") {
+        if (documentUrl.origin === window.location.origin && [path, path + ".html"].includes(documentUrl.pathname.toLowerCase())) {
           path += ".html";
         }
       }
