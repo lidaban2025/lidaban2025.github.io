@@ -186,13 +186,27 @@ test("Worker build excludes redirect stubs and includes the updated 404", () => 
   const urls = [...read("_site/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.ok(urls.length > 100);
   assert.equal(new Set(urls).size, urls.length);
+  const outgoing = new Map();
   for (const url of urls) {
     const pathname = new URL(url).pathname;
     assert.ok(!pathname.endsWith('.html'), url);
     const file = pathname.endsWith('/') ? pathname + 'index.html' : pathname + '.html';
     const page = read('_site' + file);
     assert.ok(page.includes('rel="canonical" href="' + url + '"'), url);
+    const links = [...page.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)];
+    const targets = links.map(match => {
+      const target = new URL(match[1], url);
+      return target.origin + target.pathname;
+    });
+    outgoing.set(url, targets);
   }
+  const reached = new Set(['https://formsuite.dev/']);
+  for (const url of reached) {
+    for (const target of outgoing.get(url)) {
+      if (outgoing.has(target)) reached.add(target);
+    }
+  }
+  assert.deepEqual(urls.filter(url => !reached.has(url)), [], 'Unreachable sitemap pages');
 });
 
 test("internal links exclude retired FormCopy URLs", () => {
