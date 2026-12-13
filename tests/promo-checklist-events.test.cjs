@@ -43,6 +43,7 @@ test("clean URLs count the matching canonical document and ignore the homepage f
   const code = fs.readFileSync(path.join(root, "formsuite-tracking.js"), "utf8");
   for (const [page, canonical, expected] of [
     ["/formguard/schools", "/formguard/schools.html", "seo_page_view"],
+    ["/formguard/schools", "/formguard/schools", "seo_page_view"],
     ["/install", "/install.html", "install_center_view"],
     ["/choose-google-workspace-addon", "/choose-google-workspace-addon.html", "chooser_view"],
     ["/formguard/unlisted", "/", null],

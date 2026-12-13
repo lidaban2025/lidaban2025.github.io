@@ -183,6 +183,16 @@ test("Worker build excludes redirect stubs and includes the updated 404", () => 
   execFileSync(process.execPath, ["scripts/build-site.js"], { cwd: root });
   assert.equal(fs.existsSync(path.join(root, "_site/formcopy")), false);
   assert.equal(read("_site/404.html"), read("404.html"));
+  const urls = [...read("_site/sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.ok(urls.length > 100);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const url of urls) {
+    const pathname = new URL(url).pathname;
+    assert.ok(!pathname.endsWith('.html'), url);
+    const file = pathname.endsWith('/') ? pathname + 'index.html' : pathname + '.html';
+    const page = read('_site' + file);
+    assert.ok(page.includes('rel="canonical" href="' + url + '"'), url);
+  }
 });
 
 test("internal links exclude retired FormCopy URLs", () => {

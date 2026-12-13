@@ -3,6 +3,27 @@ const path = require('path');
 
 const root = process.cwd();
 const out = path.join(root, '_site');
+const site = 'https://formsuite.dev';
+
+// Source files remain navigable off-line. Workers serves these pages without .html.
+function publishedUrl(value, base) {
+  if (!value.includes('.html')) return value;
+  const url = new URL(value, base);
+  if (url.origin !== site || !url.pathname.endsWith('.html')) return value;
+  if (!fs.existsSync(path.join(root, url.pathname))) return value;
+  return value.replace(/(^|\/)index\.html(?=[?#]|$)/, (_, slash) => slash || './')
+    .replace(/\.html(?=[?#]|$)/, '');
+}
+
+function publishDocument(source, destination) {
+  const base = new URL(path.relative(root, source).split(path.sep).join('/'), site);
+  const original = fs.readFileSync(source, 'utf8');
+  const published = original
+    .replace(/https:\/\/formsuite\.dev\/[\w./-]+\.html\b/g, value => publishedUrl(value, base))
+    .replace(/(\bhref\s*=\s*["'])([^"']+)(["'])/gi, (_, start, url, end) =>
+      start + publishedUrl(url, base) + end);
+  fs.writeFileSync(destination, published);
+}
 const includeDirs = [
   'assets',
   'docforge',
@@ -57,7 +78,11 @@ function copyRecursive(source, destination) {
     return;
   }
   fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.copyFileSync(source, destination);
+  if (source.endsWith('.html') || ['sitemap.xml', 'llms.txt'].includes(path.basename(source))) {
+    publishDocument(source, destination);
+  } else {
+    fs.copyFileSync(source, destination);
+  }
 }
 
 for (const dir of includeDirs) {
