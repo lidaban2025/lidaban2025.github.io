@@ -37,6 +37,7 @@ const includeDirs = [
   'sheetformula'
 ];
 const includeFiles = [
+  '.well-known/edtechdir-verification.txt',
   '404.html',
   'apple-touch-icon.png',
   'choose-google-workspace-addon.html',
