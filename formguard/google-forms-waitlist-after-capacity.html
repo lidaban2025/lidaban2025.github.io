@@ -18,6 +18,17 @@
   <meta property="og:url" content="https://formsuite.dev/formguard/google-forms-waitlist-after-capacity.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <link rel="stylesheet" href="../product-inner.css">
+  <style>
+    #seat-demo { scroll-margin-top: 80px; margin: 20px 0; }
+    .seat-line { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid #39414c; }
+    .seat-line strong { padding: 4px 11px; border-radius: 6px; font-size: 14px; color: #774008 !important; background: #fff0d6; }
+    .seat-line [data-state="confirmed"] { color: #075d43 !important; background: #dcf6ea; }
+    .seat-line [data-state="released"] { color: #435269 !important; background: #edf1f7; }
+    #seat-demo p a { color: #adbaff !important; text-decoration: underline; }
+    #seat-switch { background: white; color: #193d85; font: inherit; font-weight: 600; border: 1px solid #92aad9; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+    #seat-status { margin: 12px 0; }
+    .seat-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -25,8 +36,36 @@
     <section class="hero">
       <div class="eyebrow">Guide</div>
       <h1>How to manage a Google Forms waitlist</h1>
-      <p>First, check whether Google Forms recorded the request. If two people submitted for the last seat, review their responses. If the session had already closed, offer a separate signup link.</p>
-      <a class="btn primary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=guide&amp;utm_campaign=formguard_workshop&amp;utm_content=waitlist">View FormGuard on Marketplace</a>
+      <p>Two students request the last place in a workshop. See who gets the seat if the first student cancels, then try it on a copy of your form.</p>
+    </section>
+    <section class="card" id="seat-demo" aria-labelledby="seat-title">
+      <h2 id="seat-title">Try a one-seat workshop</h2>
+      <p>This demo uses two fictional responses. It sends no emails and makes no changes to Google Forms.</p>
+      <div class="seat-line">Response 1 · Alex<strong id="seat-one" data-state="confirmed">Confirmed</strong></div>
+      <div class="seat-line">Response 2 · Sam<strong id="seat-two" data-state="waiting">Waitlist #1</strong></div>
+      <p role="status" id="seat-status">Alex cancels. Release the seat to see what happens to Sam.</p>
+      <div class="seat-actions">
+        <button id="seat-switch" type="button" hidden>Release Alex’s seat</button>
+        <a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=guide&amp;utm_campaign=formguard_workshop&amp;utm_content=waitlist_demo">Install FormGuard free</a>
+      </div>
+      <p>One quota question is free. For multiple quota questions or scheduled reopening, <a href="pricing.html">compare Free and Pro</a>.</p>
+      <script>
+        const seatSwitch = document.getElementById('seat-switch');
+        const firstSeat = document.getElementById('seat-one');
+        const secondSeat = document.getElementById('seat-two');
+        seatSwitch.hidden = false;
+        seatSwitch.addEventListener('click', () => {
+          const release = firstSeat.dataset.state === 'confirmed';
+          firstSeat.dataset.state = release ? 'released' : 'confirmed';
+          firstSeat.textContent = release ? 'Released' : 'Confirmed';
+          secondSeat.dataset.state = release ? 'confirmed' : 'waiting';
+          secondSeat.textContent = release ? 'Confirmed' : 'Waitlist #1';
+          seatSwitch.textContent = release ? 'Restore Alex’s seat' : 'Release Alex’s seat';
+          document.getElementById('seat-status').textContent = release
+            ? 'Sam moved up automatically. The organizer can now contact Sam.'
+            : 'Alex has the seat again. Sam is first on the waiting list.';
+        });
+      </script>
 
     </section>
     <section class="grid" style="margin-top:18px;">
