@@ -44,6 +44,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../product-inner.css">
+  <style>
+    #repeat-workshop {scroll-margin-top:92px;overflow-wrap:anywhere}
+    #repeat-workshop .quota-sample {display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:start;padding:20px;margin:24px 0;background:#131d2b;border:1px solid #324762;border-radius:16px}
+    #repeat-workshop .quota-fields,#repeat-workshop .quota-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #repeat-workshop .quota-controls {min-width:0}
+    #repeat-workshop .quota-fields label {color:#dae4f3;font-size:14px}
+    #repeat-workshop input,#repeat-workshop textarea {display:block;box-sizing:border-box;width:100%;margin-top:6px;background:#0c121c;border:1px solid #637493;color:#fff;border-radius:8px;padding:10px;font-size:16px}
+    #repeat-workshop textarea {font:13px/1.5 monospace;resize:vertical}
+    #repeat-workshop button {cursor:pointer;border-radius:8px;padding:10px 6px;font:600 14px/1.35 system-ui;min-height:44px;color:white;background:#233250;border:1px solid #61779a}
+    #repeat-workshop #quota-copy {background:#4d50bf;border-color:#828cff}
+    #repeat-workshop button:disabled {opacity:.55;cursor:not-allowed}
+    #repeat-workshop :focus-visible {outline:3px solid #86e1cc;outline-offset:3px}
+    #repeat-workshop .quota-buttons {margin-top:14px}
+    #repeat-workshop #quota-status {margin:10px 0;min-height:1.5em;font-size:14px;color:#b6ebdb!important}
+    #repeat-workshop #quota-status[data-error] {color:#ffc19d!important}
+    #repeat-workshop a:not(.btn) {color:#adbaff!important;text-decoration:underline}
+    #repeat-workshop .quota-sample h3 {margin:0}
+    #repeat-workshop .quota-sample details {padding:0;border:0;background:transparent!important}
+    #repeat-workshop summary {cursor:pointer}
+    @media(max-width:820px){ #repeat-workshop .quota-sample {grid-template-columns:minmax(0,1fr);padding:14px;gap:8px} }
+    @media(max-width:410px){ #repeat-workshop .quota-buttons {grid-template-columns:minmax(0,1fr)} }
+  </style>
 </head><body><div class="page">
   <nav class="nav"><a class="brand" href="../index.html">FormSuite</a><span><a href="index.html">FormGuard</a> · <a href="support.html">Support</a></span></nav>
   <main>
@@ -56,7 +78,7 @@
           <a class="btn" href="#test-session-quota">Try a one-seat signup</a>
         </div>
       </div>
-      <aside class="card"><h2>What the next person sees</h2><p>In our test, Alpha and Beta each had one seat. After one person chose Alpha, the next person opened the same form and could still choose Beta.</p></aside>
+      <aside class="card"><h2>What the next person sees</h2><p>In our test, Alpha and Beta each had one seat. After one person chose Alpha, the next person opened the same form and could still choose Beta.</p><p><a href="#repeat-workshop">Next class? Copy a two-session template</a></p></aside>
     </section>
     <section class="section card" id="test-session-quota">
       <h2>Try a one-seat signup on a copy</h2>
@@ -85,8 +107,46 @@
       <blockquote>We received your workshop request. We’ll email you to confirm your place. If your session fills before we confirm, we’ll offer you a spot on the waiting list.</blockquote>
       <p>Use this wording if your team confirms seats by email. See <a href="google-forms-response-limit-race-condition.html">how to handle simultaneous submissions</a> and <a href="google-forms-waitlist-link-in-closed-message.html">how to add a waitlist link when registration closes</a>.</p>
     </section>
+    <section class="section card" id="repeat-workshop" aria-labelledby="repeat-title">
+      <h2 id="repeat-title">Reuse workshop quotas for a new class</h2>
+      <p>Start with a fresh Google Form that has no replies or saved quotas. Keep last term’s roster and waitlist in the old form.</p>
+      <div class="quota-sample">
+        <div>
+          <h3>One multiple-choice question</h3>
+          <p>Use the title <strong>Workshop</strong>. Add <strong>Monday</strong> and <strong>Tuesday</strong> in that order. For this exercise, leave quiz scoring and section routing off.</p>
+        </div>
+        <div class="quota-controls" hidden>
+          <div class="quota-fields">
+            <label>Monday seats<input id="monday-seats" type="number" value="1" min="1" step="1" required autocomplete="off"></label>
+            <label>Tuesday seats<input id="tuesday-seats" type="number" value="2" min="1" step="1" required autocomplete="off"></label>
+          </div>
+          <div class="quota-buttons">
+            <button id="quota-copy" type="button">Copy template</button>
+            <button id="quota-file" type="button">Download TXT</button>
+          </div>
+          <p id="quota-status" role="status" aria-live="polite"></p>
+          <details id="quota-text"><summary>View template text</summary>
+            <textarea readonly id="quota-code" aria-label="Workshop quota template" rows="5" spellcheck="false"></textarea>
+          </details>
+        </div>
+        <noscript>Enable JavaScript to copy the sample, or prepare a template in the FormGuard sidebar.</noscript>
+      </div>
+      <ol class="steps">
+        <li>Copy the template above. If you downloaded the TXT file, open it and copy its contents.</li>
+        <li>In the new form, open FormGuard → <strong>Open settings</strong> → <strong>Choice quota</strong> → <strong>Repeat a workshop on a fresh form</strong>.</li>
+        <li>Paste the text and select <strong>Preview on empty form</strong>. Check each limit, then click <strong>Save settings</strong>. Check the deadline and notification address separately.</li>
+      </ol>
+      <p>To test the last seat, set Monday to 1 and Tuesday to 2 on a practice copy. Submit one Monday response. Once the rule runs, reopen the responder link. Only Tuesday should remain. Simultaneous submissions can exceed a quota. <a href="google-forms-waitlist-after-capacity.html#seat-demo">Check how to handle the last seat</a>.</p>
+      <details><summary>How do I reuse my own session names?</summary>
+        <p>In the old form, click <strong>Prepare quota template</strong> in the same panel and copy the text. Match the question titles, types and option order in your new form. Restore any missing options in the new copy first. If the preview fails, check for duplicate question titles or saved rules. Do not delete old replies.</p>
+        <p>Templates include question and choice labels, so keep them private. They do not transfer responses, waitlists, timers, email settings or licenses. Nothing here connects to your Google account.</p>
+      </details>
+      <p>Free covers one quota question per form on up to three configured forms. For more questions or scheduled reopening, <a href="pricing.html">compare Free and Pro</a>.</p>
+      <a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=guide&amp;utm_campaign=formguard_workshop&amp;utm_content=repeat_workshop">Install FormGuard free</a>
+    </section>
+    <script src="workshop-template.js" defer></script>
     <section class="section"><h2>Recommended form fields</h2><div class="grid"><div class="mini"><h3>Participant info</h3><p>Name, email, organization, role.</p></div><div class="mini"><h3>Session preference</h3><p>Quota-controlled workshop choice.</p></div><div class="mini"><h3>Backup session</h3><p>Helps if first choice fills.</p></div><div class="mini"><h3>Skill level</h3><p>Useful for grouping attendees.</p></div><div class="mini"><h3>Questions for speaker</h3><p>Adds value for instructors.</p></div></div></section>
-    <section class="section"><h2>Limits to configure</h2><table class="table"><thead><tr><th>Control</th><th>Why it matters</th><th>FormGuard angle</th></tr></thead><tbody><tr><td>Choice quota</td><td>Removes a full session from the choices shown to later respondents.</td><td>Limit each workshop choice.</td></tr><tr><td>Response cap</td><td>Controls total event size.</td><td>Close when overall capacity is reached.</td></tr><tr><td>Notifications</td><td>Organizer needs visibility.</td><td>Alert on each signup.</td></tr><tr><td>Closed messaging</td><td>Reduces confusion.</td><td>Explain full sessions and waitlist.</td></tr></tbody></table></section>
+    <section class="section"><h2>Limits to configure</h2><div class="compact-table" role="region" aria-label="Workshop limits comparison" tabindex="0"><table class="table"><thead><tr><th>Control</th><th>Why it matters</th><th>FormGuard angle</th></tr></thead><tbody><tr><td>Choice quota</td><td>Removes a full session from the choices shown to later respondents.</td><td>Limit each workshop choice.</td></tr><tr><td>Response cap</td><td>Controls total event size.</td><td>Close when overall capacity is reached.</td></tr><tr><td>Notifications</td><td>Organizer needs visibility.</td><td>Alert on each signup.</td></tr><tr><td>Closed messaging</td><td>Reduces confusion.</td><td>Explain full sessions and waitlist.</td></tr></tbody></table></div></section>
 
     <section class="section"><h2>FAQ</h2><details><summary><strong>Can I limit each workshop session in Google Forms?</strong></summary><p>Yes. Use choice quotas for each session option.</p></details><details><summary><strong>Can participants pick multiple sessions?</strong></summary><p>You can design the form for one or multiple selections, then apply quotas to the choices that need limits.</p></details><details><summary><strong>Can I add a waitlist?</strong></summary><p>Yes. If your sidebar has a waitlist panel, review saved requests there. For late signups, link a separate waiting list in the closed message.</p></details><details><summary><strong>Is this better than an event platform?</strong></summary><p>For simple workshops, yes. For paid tickets, badges, or complex schedules, use a dedicated event tool.</p></details></section>
     <p class="section" style="margin:18px auto;max-width:72ch;line-height:1.8">Related guides · <a href="/formguard/can-google-forms-hide-workshop-option-when-it-is-full.html">Hide a full session</a> · <a href="/resources/google-forms-workshop-registration-from-sheets.html">Start with a list of workshops in Sheets</a></p>
