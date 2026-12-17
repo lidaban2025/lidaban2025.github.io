@@ -102,6 +102,39 @@
         </div>
       </section>
 
+      <section class="card" id="choice-preview" aria-labelledby="choice-preview-title" style="scroll-margin-top:110px;margin:20px 0">
+        <div class="pill" style="margin-bottom:12px">Interactive example</div>
+        <h2 id="choice-preview-title">What happens when a course changes?</h2>
+        <p>The Sheet has changed. Preview the update before you replace your dropdown.</p>
+        <div class="grid">
+          <div><strong>Source column</strong><p>Alpha · Gamma</p></div>
+          <div><strong>Form dropdown</strong><p id="choice-current">Alpha · Beta</p></div>
+        </div>
+        <p id="choice-delta" role="status" aria-live="polite">Keep Alpha. Remove Beta. Add Gamma.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="apply-example" type="button" hidden>Apply to example</button>
+          <a class="btn btn-secondary" href="test-google-forms-dynamic-choices-before-launch.html#owner-path">Try it on a copied form</a>
+        </div>
+        <p>This demo uses sample text and never connects to your files.</p>
+        <p>Free includes 100 syncs per calendar month and up to three linked questions. <a href="./index.html#choice-plans">Compare plans</a> before linking a fourth. Pro costs $29 per year and renews automatically until canceled.</p>
+        <p>Need to limit seats instead? <a href="../formguard/google-forms-waitlist-after-capacity.html#seat-demo">Try the FormGuard waitlist demo</a>. Avoid having two add-ons write to the same live question.</p>
+        <script>
+          (() => {
+            const button = document.getElementById('apply-example');
+            const current = document.getElementById('choice-current');
+            const delta = document.getElementById('choice-delta');
+            let applied = false;
+            button.hidden = false;
+            button.addEventListener('click', () => {
+              applied = !applied;
+              current.textContent = applied ? 'Alpha · Gamma' : 'Alpha · Beta';
+              delta.textContent = applied ? 'The example dropdown now matches the Sheet. Alpha stayed in place.' : 'Keep Alpha. Remove Beta. Add Gamma.';
+              button.textContent = applied ? 'Reset example' : 'Apply to example';
+            });
+          })();
+        </script>
+      </section>
+
       <section class="section">
         <h2>Safe migration path</h2>
         <ol>
