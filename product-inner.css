@@ -946,3 +946,11 @@ footer a,
     min-height: 0 !important;
   }
 }
+
+@media(max-width: 600px) {
+  table { display: block !important; max-width: 100% !important; overflow-x: auto !important; }
+  th, td { overflow-wrap: anywhere; min-width: 6.5rem; }
+  .help-layout, .fit-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .help-layout > *, .help-form, .help-form .field, .help-form .field > * { min-width: 0; max-width: 100%; overflow-wrap:anywhere; }
+  .help-form select { width: 100%; }
+}
