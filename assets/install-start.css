@@ -1,0 +1,78 @@
+/* Product and installation pages only. */
+.install-start .setup-handoff {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px;
+  margin:12px 0 0; font-size:14px; line-height:1.45; color:#c3cede;
+}
+.install-start .setup-handoff button {
+  color:#c8d3ff; background:none; padding:4px 0; border:0;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer; font:inherit;
+}
+.install-start .setup-handoff button[hidden], .install-start .setup-result:empty {display:none}
+.install-start .setup-result {flex-basis:100%;color:#aeebcb}
+.install-start .setup-result input {display:block;width:100%;max-width:440px;padding:9px;font:inherit;color:#102036;background:white}
+.install-start .setup-details {margin-top:16px;padding:0 0 10px;border-bottom:1px solid #ffffff26}
+.install-start .setup-details summary {cursor:pointer;font-weight:650;color:#dbe2ff;padding:8px 0}
+.install-start .hero-actions {gap:10px!important;margin-top:16px!important;align-items:center!important}
+.install-start .hero-actions a {min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center;text-align:center}
+.install-start .hero-copy p a:not(.btn), .install-start .hero-copy .start-note a {color:#c4ceff!important;text-decoration:underline;text-underline-offset:3px}
+.install-start .hero-copy p.start-note {font-size:15px!important;line-height:1.5!important}
+.install-start .hero-copy p {margin-top:12px!important;margin-bottom:0!important}
+.install-start .shell .hero {align-items:start!important;min-height:0!important;margin-top:0!important}
+.install-start .shell .hero-copy h1 {font-size:clamp(34px,3.6vw,48px)!important;margin:14px 0!important;line-height:1.1!important}
+.install-start .shell .hero-copy > p {font-size:17px!important;line-height:1.55!important}
+.install-start .shell .hero-copy > .hero-proof {margin-top:16px!important}
+.install-start .shell .brand {color:#f3f6ff!important}
+.install-start .brand-mark {flex-shrink:0}
+.install-start .shell .topbar {align-items:center!important}
+.install-start .install-grid .hero-actions {margin:16px 0!important}
+.install-start .site-shell .hero {padding-top:36px;align-items:start}
+.install-start .site-shell .hero h1 {font-size:clamp(32px,4.2vw,52px);line-height:1.1}
+.install-start .site-shell .hero-lead {font-size:17px;line-height:1.5}
+.install-start .setup-handoff button:focus-visible,.install-start .setup-details summary:focus-visible {outline:3px solid #a2cbff;outline-offset:3px}
+@media (max-width:900px){
+  .install-start .site-shell .topbar {flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0}
+  .install-start .site-shell .nav {gap:10px 14px;font-size:13px}
+  .install-start .site-shell .hero:has(#seat-demo) .hero-copy {display:block}
+  .install-start .site-shell .hero .hero-actions .button {flex:1 1 142px;font-size:14px}
+  .install-start .site-shell .hero {padding-top:22px}
+  .install-start .site-shell .hero h1 {font-size:clamp(27px,6.3vw,36px)}
+  .install-start .site-shell .hero-lead {font-size:16px}
+  .install-start .shell .hero {padding:16px 0!important;gap:20px!important}
+  .install-start .shell .topbar {position:static!important;gap:10px!important;flex-wrap:wrap!important;padding:12px 0!important}
+  .install-start .shell .nav {gap:6px 14px!important;flex-wrap:wrap!important;padding:8px 0!important}
+  .install-start .shell .hero h1 {font-size:clamp(28px,7.2vw,36px)!important;line-height:1.09!important}
+  .install-start .shell .hero-copy>p {font-size:16px!important;line-height:1.45!important}
+  .install-start .shell .hero-actions a {width:100%!important;min-height:44px!important;padding:10px!important}
+  .install-start .setup-handoff button {min-height:38px}
+  .install-start .install-grid {grid-template-columns:1fr!important}
+}
+@media (max-width:460px){
+  .install-start .site-shell .nav a.nav-cta {border:0;padding:0}
+  .install-start .site-shell .nav {gap:6px 11px}
+  .install-start .site-shell .hero .hero-actions .button {flex-basis:100%}
+}
+
+/* Keep the first action visible on small phones, with readable secondary actions. */
+.install-start .shell > main {padding:0!important}
+.install-start .shell .topbar, .install-start .shell > .nav {margin-bottom:10px!important}
+.install-start .shell .hero-actions .btn-secondary {color:#d6deff!important;text-decoration:underline!important;text-underline-offset:4px}
+.install-start .shell .hero-actions .btn-primary {background:#4956bd!important;color:#fff!important}
+.install-start .shell .hero-actions .btn-primary:hover {background:#3944a1!important}
+.install-start .shell .hero-copy .eyebrow {margin-bottom:0!important}
+.install-start .shell .hero-copy {min-width:0}
+.install-start .shell .hero-copy .setup-details a {color:#d6deff!important}
+.install-start .shell .hero-copy .setup-details summary {min-height:44px}
+.install-start .shell > .hero {padding:16px 0!important}
+.install-start .shell > .hero h1 {margin:10px 0!important;font-size:clamp(28px,4vw,42px)!important}
+.install-start .site-shell .button.primary {background:#4956bd;border-color:#616ecf}
+@media (max-width:900px) {
+  .install-start .shell {padding-top:6px!important}
+  .install-start .shell > .nav {position:static!important}
+  .install-start .shell .topbar .nav {position:static!important;margin:0!important;width:auto!important;gap:5px 13px!important}
+  .install-start .shell .topbar .nav a {font-size:13px!important}
+  .install-start .shell .hero-copy .eyebrow {padding:5px 9px!important;line-height:1.3!important}
+  .install-start .shell > .hero .eyebrow {margin-bottom:0!important}
+  .install-start .shell > .hero p {margin:6px 0!important;font-size:16px!important}
+  .install-start .shell .hero-actions {gap:6px!important}
+  .install-start .site-shell .nav a {display:inline-flex;align-items:center;min-height:32px}
+}

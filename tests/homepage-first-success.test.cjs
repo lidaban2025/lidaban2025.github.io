@@ -12,13 +12,13 @@ const worker = fs.readFileSync(path.join(root, "worker.js"), "utf8");
 const formflowInstall = "https://workspace.google.com/marketplace/app/formflow_approval_workflow_for_google_fo/1082615279531?utm_source=formsuite&amp;utm_medium=homepage&amp;utm_campaign=formflow_install&amp;utm_content=hero_install";
 const choiceInstall = "https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&amp;utm_medium=homepage&amp;utm_campaign=choice_sync_install&amp;utm_content=hero_install";
 
-test("homepage promotes FormFlow, Choice Sync, and FormGuard with Marketplace figures checked 5 December 2026", () => {
+test("homepage promotes FormFlow, Choice Sync, and FormGuard with Marketplace figures checked 18 December 2026", () => {
   assert.match(homepage, /FormFlow, Choice Sync, and FormGuard for Google Forms/);
   assert.match(homepage, /1,000\+ installs/);
-  assert.match(homepage, /912 installs/);
-  assert.match(homepage, /107 installs/);
+  assert.match(homepage, /924 installs/);
+  assert.match(homepage, /108 installs/);
   assert.match(homepage, /No reviews/);
-  assert.match(homepage, /5 December 2026/);
+  assert.match(homepage, /18 December 2026/);
   assert.match(homepage, /4\.0/);
   assert.match(homepage, /2 reviews/);
   assert.match(homepage, /Marketplace listing currently describes FormFlow as free of charge/);
