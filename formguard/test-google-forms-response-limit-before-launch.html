@@ -63,7 +63,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../product-inner.css">
-  <style>#choice-quota,#school-pilot{scroll-margin-top:110px}</style>
+  <style>
+    #choice-quota,#school-pilot{scroll-margin-top:110px}
+    .shell .hero .editor-tip{margin:12px 0 0!important;font-size:15px!important;line-height:1.55!important}
+    .shell .hero .editor-tip a{color:#b7c2ff!important;text-decoration:underline}
+    .shell .hero .hero-actions a{display:inline-flex!important;box-sizing:border-box;align-items:center;justify-content:center;min-height:44px!important}
+    @media(max-width:640px){
+      body .shell{padding:10px 16px 36px!important}
+      .shell nav.nav{margin-bottom:12px!important;padding-block:8px!important;gap:8px}
+      .shell section.hero{padding:14px 0!important}
+      .shell .hero h1{font-size:clamp(29px,8.4vw,38px)!important;line-height:1.08!important}
+      .shell .hero p{font-size:16px!important;line-height:1.45!important}
+      .shell .hero .hero-actions{display:grid!important;grid-template-columns:minmax(0,1fr);gap:4px!important}
+      .shell .hero .hero-actions a.btn-secondary{color:#b7c2ff!important;text-decoration:underline!important}
+    }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -76,7 +90,9 @@
     <section class="hero">
       <div class="eyebrow">Response limit test</div>
       <h1>Test a Google Forms response limit before launch</h1>
-      <p>Before you share a capped Google Form, prove the limit on a copied form. Set a tiny cap, submit sample responses, reload the public form, and confirm the closed message and owner alert work before real visitors depend on it.</p>
+      <p>Use a copy on your computer. Give Alpha one seat, submit a test response and check that only Beta remains on a fresh respondent page.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=site_cta&amp;utm_campaign=small_pilot&amp;utm_content=choice_quota">Install FormGuard</a><a class="btn btn-secondary" href="#choice-quota">Start the test</a></div>
+      <p class="editor-tip">Already installed? Open the form editor with the same Google account. Select the puzzle icon → FormGuard → <strong>Open settings</strong>. <a href="../resources/find-google-workspace-add-on-after-install.html">Can’t find the add-on?</a></p>
 
     </section>
     <section class="section" id="choice-quota">
@@ -85,7 +101,7 @@
           <p><a href="workshop-signup-google-forms.html#test-session-quota">See what changes after Alpha fills in the 20-second demo</a>.</p>
       <ol class="steps">
         <li>Create a disposable form with one required multiple-choice question, <strong>Workshop session</strong>, and the options <strong>Alpha</strong> and <strong>Beta</strong>.</li>
-        <li>Install FormGuard, open its settings, enable choice quotas and set <strong>Max per option = 1</strong> for that question. Keep other rules off for this test and save.</li>
+        <li>In FormGuard, turn on <strong>Remove options when a quota is reached</strong>. Set <strong>Max per option</strong> to <strong>1</strong> for Workshop session, leave other rules off and select <strong>Save settings</strong>.</li>
         <li>Publish the test form for your intended test audience and submit one Alpha response through its respondent link.</li>
         <li>Open a fresh respondent page. Alpha should be removed and Beta should remain. If both remain, stop and request setup help.</li>
         <li>Optionally submit Beta too. Reopen the respondent link and check the final screen. If your version offers a setting to close the form when all choices fill, test it on the copy before relying on it.</li>
@@ -94,7 +110,7 @@
       <p>Alpha disappeared and Beta stayed available? One quota question is free. For two independently limited questions or a scheduled reopening, <a href="pricing.html">check the $29 Pro plan</a>.</p>
       <p class="warn">Choice quotas run after submission. Simultaneous responses can exceed a quota. This is not a strict seat-reservation or payment system.</p>
       <figure style="margin-top:18px"><img src="../assets/pilot-proofs/formguard-quota-real.png" style="width:100%;height:auto" width="1280" height="800" loading="lazy" alt="Internal synthetic FormGuard test: Alpha and Beta before submission, only Beta after Alpha reaches its quota"><figcaption>Internal synthetic test, October 18, 2026. This illustrates the expected result; it is not an independent customer case.</figcaption></figure>
-      <div class="hero-actions"><a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=site_cta&amp;utm_campaign=small_pilot&amp;utm_content=choice_quota">Install FormGuard</a><a class="btn btn-secondary" href="./support.html#confirm-result">Report your own test result</a><a class="btn btn-secondary" href="../setup-help.html?product=FormGuard&amp;source=formguard-small-pilot&amp;scenario=choice-quota#request">Request help with this test</a></div>
+      <div class="hero-actions"><a class="btn btn-secondary" href="./support.html#confirm-result">Report your own test result</a><a class="btn btn-secondary" href="../setup-help.html?product=FormGuard&amp;source=formguard-small-pilot&amp;scenario=choice-quota#request">Request help with this test</a></div>
     </section>
     <section class="section" id="school-pilot">
       <h2>One school, one staff member, no student records</h2>
