@@ -9,7 +9,9 @@
   window.addEventListener('hashchange', showPlan);
   for (const handoff of document.querySelectorAll('.setup-handoff[data-setup]')) {
     const path = handoff.dataset.setup;
-    if (!['/formguard/', '/formflow/', '/formranger/', '/install'].includes(path)) continue;
+    if (!['/formguard/', '/formflow/', '/formranger/', '/install',
+      '/formguard/test-google-forms-response-limit-before-launch',
+      '/formranger/test-google-forms-dynamic-choices-before-launch'].includes(path)) continue;
     const link = 'https://formsuite.dev' + path;
     const button = handoff.querySelector('button');
     const result = handoff.querySelector('.setup-result');

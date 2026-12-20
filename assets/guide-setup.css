@@ -1,0 +1,17 @@
+/* Installation guides. Reuse the fixed, query-free desktop handoff. */
+.hero.setup-guide .setup-handoff { display:none }
+.hero.setup-guide .guide-fine { font-size:15px!important; line-height:1.55!important; margin:14px 0 0!important }
+.hero.setup-guide .hero-actions a:first-child { min-height:44px!important; box-sizing:border-box!important; display:inline-flex!important; align-items:center; justify-content:center }
+.hero.setup-guide a:not(.btn-primary) { color:#b4cdff!important; text-underline-offset:3px }
+@media (max-width: 900px) {
+  .hero.setup-guide { padding:18px 0!important; margin-top:0!important; gap:12px!important }
+  .hero.setup-guide h1 { font-size:clamp(26px,7.4vw,34px)!important; line-height:1.1!important; margin:10px 0!important }
+  .hero.setup-guide p { font-size:16px!important; line-height:1.43!important; margin:8px 0!important }
+  .hero.setup-guide .hero-actions { margin-top:12px!important; gap:7px!important }
+  .hero.setup-guide .hero-actions a:first-child { width:100%!important; text-align:center!important }
+  .hero.setup-guide .setup-handoff { display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; margin-top:6px; font-size:14px; color:#dce6f7 }
+  .hero.setup-guide .setup-handoff button { background:none; border:0; color:#b4cdff; font:inherit; cursor:pointer; padding:4px 0; min-height:44px; text-decoration:underline; text-underline-offset:3px }
+  .hero.setup-guide .setup-result { flex:1 0 100%; min-width:0; color:#acf0cf }
+  .hero.setup-guide .setup-result:empty, .hero.setup-guide .setup-handoff button[hidden] {display:none}
+  .hero.setup-guide .setup-result input {display:block; box-sizing:border-box; width:100%; margin-top:6px; padding:9px; color:#172239; background:white; font-size:16px}
+}

@@ -59,15 +59,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../product-inner.css">
+  <link rel="stylesheet" href="/assets/guide-setup.css">
+  <script src="/assets/install-start.js" defer></script>
 </head><body><div class="page">
   <nav class="nav"><a class="brand" href="../index.html">FormSuite</a><span><a href="index.html">FormGuard</a> · <a href="support.html">Support</a></span></nav>
   <main>
-    <section class="hero"><div><span class="eyebrow">Event registration template</span><h1>Google Forms event registration with seat limits</h1><p class="lead">Use the built-in Google Forms response limit for one event. For sessions with different capacities, set a quota per choice.</p>
+    <section class="hero setup-guide"><div><span class="eyebrow">Event registration template</span><h1>Google Forms event registration with seat limits</h1><p class="lead">Use the built-in Google Forms response limit for one event. For sessions with different capacities, set a quota per choice.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=guide&amp;utm_campaign=formguard_install&amp;utm_content=event_registration">Install FormGuard free</a>
         <a class="btn btn-secondary" href="google-forms-waitlist-after-capacity.html#seat-demo">Try the one-seat demo</a>
       </div>
-      <p class="setup-note">Set up on a computer. Limits update after submission, so simultaneous signups can exceed capacity.</p></div><aside class="card dark"><h2>What this template needs</h2><ul><li>Total seat capacity</li><li>Per-session or ticket-type quotas</li><li>Owner notifications</li><li>Clear full-event message</li></ul></aside></section>
+      <div class="setup-handoff" data-setup="/formguard/test-google-forms-response-limit-before-launch">
+        <span>Set up on a computer.</span>
+        <button type="button" hidden>Copy setup link</button>
+        <span class="setup-result" role="status"></span>
+      </div>
+      <p class="setup-note">Limits update after submission, so simultaneous signups can exceed capacity.</p></div><aside class="card dark"><h2>What this template needs</h2><ul><li>Total seat capacity</li><li>Per-session or ticket-type quotas</li><li>Owner notifications</li><li>Clear full-event message</li></ul></aside></section>
     <section class="section card"><h2>Test two sessions on a copy</h2><p>Start with one Monday seat and two Tuesday seats. <a href="workshop-signup-google-forms.html#repeat-workshop">Download a reusable workshop quota template</a> and apply it to a matching question on a copied form. Submit one test response for Monday, then open a fresh respondent link. Tuesday should still be available.</p><p class="note">If two people request the last seat, check <strong>Confirmed seats &amp; waitlist</strong> before contacting them. The organizer sends the confirmation.</p></section>
     <section class="section"><h2>Setup checklist</h2><ol class="steps"><li><strong>Create the registration form:</strong> Ask for name, email, attendance type, and any session or meal choices.</li><li><strong>Set total capacity:</strong> Use a response limit for the whole event.</li><li><strong>Add choice quotas:</strong> Limit workshops, ticket types, or time slots independently.</li><li><strong>Write the closed message:</strong> Tell late visitors the event is full and where to join a waitlist.</li><li><strong>Test before launch:</strong> Submit test responses until a limit is hit.</li></ol></section>
     <section class="section"><h2>Recommended form fields</h2><div class="grid"><div class="mini"><h3>Name and email</h3><p>Needed for attendee follow-up.</p></div><div class="mini"><h3>Ticket or attendance type</h3><p>Use this if VIP, general, or remote options have different capacities.</p></div><div class="mini"><h3>Session choice</h3><p>Make each session a quota-controlled choice.</p></div><div class="mini"><h3>Waitlist question</h3><p>Useful after capacity fills.</p></div><div class="mini"><h3>Consent or notes</h3><p>Collect dietary, accessibility, or internal notes.</p></div></div></section>

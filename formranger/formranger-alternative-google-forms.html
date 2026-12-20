@@ -80,6 +80,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../product-inner.css">
+  <link rel="stylesheet" href="/assets/guide-setup.css">
+  <script src="/assets/install-start.js" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -90,16 +92,21 @@
     </nav>
 
     <main>
-      <section class="hero">
+      <section class="hero setup-guide">
         <div class="eyebrow">Independent migration guide</div>
         <h1>A safer Form Ranger alternative for Google Forms</h1>
-        <p>Looking for a Form Ranger alternative that shows which dropdown choices will change? <a href="#choice-preview">Preview a course list update</a> without editing a live form. Then test one question on a copy and check the respondent view.</p>
-        <p><strong>Independent product:</strong> FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger.</p>
+        <p>Sync a Google Sheets list to a Forms dropdown. <a href="#choice-preview">Preview a course list update</a> to see which choices will change before editing your form.</p>
+
         <div class="hero-actions">
-          <a class="btn btn-primary" href="./test-google-forms-dynamic-choices-before-launch.html">Run the copied-form test</a>
-          <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a>
-          <a class="btn btn-secondary" href="./support.html">Migration support</a>
+          <a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=formranger-alternative-google-forms">Install FormSuite Choice Sync</a>
+          <a class="btn btn-secondary" href="./test-google-forms-dynamic-choices-before-launch.html">Run the copied-form test</a>
         </div>
+      <div class="setup-handoff" data-setup="/formranger/test-google-forms-dynamic-choices-before-launch">
+        <span>Set up on a computer.</span>
+        <button type="button" hidden>Copy setup link</button>
+        <span class="setup-result" role="status"></span>
+      </div>
+        <p class="guide-fine"><strong>Independent product:</strong> FormSuite Choice Sync was previously listed as FormRanger Pro. It is not affiliated with New Visions Cloudlab's Form Ranger. <a href="./support.html">Migration support</a></p>
       </section>
 
       <section class="card" id="choice-preview" aria-labelledby="choice-preview-title" style="scroll-margin-top:110px;margin:20px 0">
