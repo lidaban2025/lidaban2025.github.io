@@ -18,6 +18,19 @@
   <meta property="og:url" content="https://formsuite.dev/formflow/test-google-forms-approval-workflow-before-launch.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <link rel="stylesheet" href="../product-inner.css">
+  <style>
+    #approval-example { scroll-margin-top: 80px; }
+    #approval-example .ff-row, #approval-example .ff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #approval-example .ff-row { justify-content: space-between; border-bottom: 1px solid var(--fs-line); padding: 12px 0; }
+    #approval-example .ff-row strong { color: #ffe0a0; font-size: 14px; }
+    #approval-example .ff-row strong[data-status="Approved"] { color: #77e3ba; }
+    #approval-example .ff-row strong[data-status="Rejected"] { color: #ffb6aa; }
+    #approval-example .ff-actions[hidden], #approval-example button[hidden] { display: none; }
+    #approval-example button { background: #202637; color: #f6f8ff; border: 1px solid #64728d; border-radius: 8px; font: inherit; font-weight: 600; padding: 9px 14px; min-height: 44px; cursor: pointer; }
+    #approval-example button:first-child { background: #eef0ff; color: #222c66; }
+    #approval-example button:focus-visible { outline: 3px solid #abb6ff; outline-offset: 3px; }
+    #ff-example-message { margin: 12px 0; }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -32,6 +45,49 @@
         <a class="btn btn-secondary" href="./google-forms-approval-workflow-guide.html">Approval workflow guide</a>
         <a class="btn btn-secondary" href="../setup-help.html?product=FormFlow&source=formflow-first-run-test">Send setup note</a>
       </div>
+    </section>
+
+    <section id="approval-example" class="card" aria-labelledby="ff-example-title">
+      <h2 id="ff-example-title">Try a leave request with one approver</h2>
+      <p>Local simulation only. No email is sent and no Google Sheet is changed. Review the first request and watch its status.</p>
+      <div class="ff-row"><span>Row 2 · 8 January · One day</span><strong id="ff-example-status">Pending Level 1</strong></div>
+      <div class="ff-row"><span>Row 3 · 9 January · Two days</span><strong>Pending Level 1</strong></div>
+      <p role="status" id="ff-example-message">Choose a decision, then confirm it. Row 3 stays pending.</p>
+      <div id="ff-example-actions" class="ff-actions" hidden>
+        <button type="button" id="ff-example-first">Approve</button>
+        <button type="button" id="ff-example-second">Reject</button>
+      </div>
+      <noscript><p>After you confirm approval, row 2 should show Approved. Row 3 stays pending.</p></noscript>
+      <script>
+        (() => {
+          const get = name => document.getElementById('ff-example-' + name);
+          const first = get('first'), second = get('second'), status = get('status');
+          let choice = '';
+          function update(next) {
+            choice = next;
+            const done = next === 'done';
+            const value = next === 'Approved' ? 'approval' : 'rejection';
+            if (!next) status.textContent = 'Pending Level 1';
+            status.dataset.status = status.textContent;
+            first.textContent = done ? 'Reset example' : next ? 'Confirm ' + value : 'Approve';
+            second.textContent = next ? 'Back' : 'Reject';
+            second.hidden = done;
+            get('message').textContent = done
+              ? 'Row 2 now shows ' + status.textContent + '. Row 3 is unchanged. In a real test, verify the original response sheet.'
+              : next ? 'Review the ' + value + ' for 8 January. Both rows are still pending.'
+                : 'Choose a decision, then confirm it. Row 3 stays pending.';
+            first.focus({ preventScroll: true });
+          }
+          first.addEventListener('click', () => {
+            if (choice === 'done') return update('');
+            if (!choice) return update('Approved');
+            status.textContent = choice;
+            update('done');
+          });
+          second.addEventListener('click', () => update(choice ? '' : 'Rejected'));
+          get('actions').hidden = false;
+        })();
+      </script>
     </section>
 
       <section class="section">
