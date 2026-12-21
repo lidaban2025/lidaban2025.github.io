@@ -8,18 +8,18 @@
   <meta name="theme-color" content="#5e6ad2">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Google Forms long dropdown list from Google Sheets | FormRanger</title>
-  <meta name="description" content="Use Google Sheets as the source for a long Google Forms dropdown list. Keep the list outside the form editor, run Preflight, update choices, and verify public preview.">
+  <title>Google Forms Dropdown Lists from Sheets | Choice Sync</title>
+  <meta name="description" content="Update a long Google Forms dropdown from one Google Sheets column. Preview a course change, then test the list on a copy with FormSuite Choice Sync.">
   <link rel="canonical" href="https://formsuite.dev/formranger/google-forms-long-dropdown-list-from-google-sheets.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="FormSuite">
-  <meta property="og:title" content="Google Forms long dropdown list from Google Sheets">
-  <meta property="og:description" content="A safer way to maintain large Google Forms dropdown option lists from a Google Sheets source column.">
+  <meta property="og:title" content="Google Forms Dropdown Lists from Sheets | Choice Sync">
+  <meta property="og:description" content="Update a long Google Forms dropdown from one Google Sheets column. Preview a course change, then test the list on a copy with FormSuite Choice Sync.">
   <meta property="og:url" content="https://formsuite.dev/formranger/google-forms-long-dropdown-list-from-google-sheets.html">
   <meta property="og:image" content="https://formsuite.dev/social-card.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Google Forms long dropdown list from Google Sheets">
-  <meta name="twitter:description" content="Keep long Google Forms dropdown choices in Sheets, then update and verify the respondent preview.">
+  <meta name="twitter:title" content="Google Forms Dropdown Lists from Sheets | Choice Sync">
+  <meta name="twitter:description" content="Update a long Google Forms dropdown from one Google Sheets column. Preview a course change, then test the list on a copy with FormSuite Choice Sync.">
   <meta name="twitter:image" content="https://formsuite.dev/social-card.svg">
   <script type="application/ld+json">
     {
@@ -28,10 +28,10 @@
         {
           "@type": "Article",
           "headline": "Google Forms long dropdown list from Google Sheets",
-          "description": "A practical guide for maintaining a long Google Forms dropdown list from a Google Sheets source column.",
+          "description": "Update a long Google Forms dropdown from one Google Sheets column. Preview a course change, then test the list on a copy with FormSuite Choice Sync.",
           "author": { "@type": "Organization", "name": "FormSuite" },
           "publisher": { "@type": "Organization", "name": "FormSuite" },
-          "dateModified": "2026-07-08",
+          "dateModified": "2026-12-21",
           "mainEntityOfPage": "https://formsuite.dev/formranger/google-forms-long-dropdown-list-from-google-sheets.html"
         },
         {
@@ -106,7 +106,7 @@
   <div class="shell">
     <nav class="nav" aria-label="Breadcrumb">
       <a href="../index.html">FormSuite</a>
-      <a href="./index.html">FormRanger</a>
+      <a href="./index.html">Choice Sync</a>
       <a href="../resources/">Guides</a>
       <a href="./support.html">Support</a>
     </nav>
@@ -114,17 +114,17 @@
     <section class="hero">
       <div class="eyebrow">Long dropdown list</div>
       <h1>Google Forms long dropdown list from Google Sheets</h1>
-      <p>Long Google Forms dropdowns are painful to maintain inside the form editor. A safer pattern is to keep the source list in Google Sheets, clean it there, update the dropdown when ready, and then check the public respondent preview.</p>
+      <p>Keep the course list in one Google Sheets column. <a href="./formranger-alternative-google-forms.html#choice-preview" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Preview a dropdown update</a> to see which course stays, which leaves and which takes its place.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://workspace.google.com/marketplace/app/formsuite_choice_sync/18856558524?utm_source=formsuite&utm_medium=site_cta&utm_campaign=choice_sync_install&utm_content=long-dropdown-list">Install Choice Sync</a>
-        <a class="btn btn-secondary" href="./test-google-forms-dynamic-choices-before-launch.html">Run first-run test</a>
+        <a class="btn btn-secondary" href="./test-google-forms-dynamic-choices-before-launch.html">Test on a copy</a>
         <a class="btn btn-secondary" href="./permissions.html">Read permissions</a>
       </div>
     </section>
 
     <section class="section">
       <h2>Quick answer</h2>
-      <p class="answer">For a long Google Forms dropdown, maintain the options in one clean Google Sheets column. Use FormRanger to map that column to the dropdown, run Preflight, update choices, and verify the respondent-facing preview before sharing the form.</p>
+      <p class="answer">For a long Google Forms dropdown, maintain the options in one clean Google Sheets column. In FormSuite Choice Sync, link that column to the dropdown and run Preflight. Review the changes, update the choices and open a fresh respondent preview before sharing the form.</p>
     </section>
 
     <section class="section">
@@ -142,7 +142,7 @@
       <ol class="steps">
         <li>Copy the live form or create a test form with one dropdown question.</li>
         <li>Create a Sheet tab with one header and a short sample list first, such as Alpha and Beta.</li>
-        <li>Open FormRanger in the copied form and select the spreadsheet source.</li>
+        <li>Open FormSuite Choice Sync in the copied form and select the spreadsheet source.</li>
         <li>Map the Sheets column to the dropdown question.</li>
         <li>Run Preflight before changing choices.</li>
         <li>Click Update now and confirm the success message.</li>
@@ -159,7 +159,7 @@
           <tbody>
             <tr><td>Manual paste</td><td>The list is short and rarely changes.</td><td>Long lists are easy to paste with blanks, duplicates, stale values, or the wrong sort order.</td></tr>
             <tr><td>Apps Script</td><td>A technical owner can maintain triggers, IDs, permissions, and logs.</td><td>The workflow can break when the form is copied, questions change, or authorization expires.</td></tr>
-            <tr><td>FormRanger</td><td>The list lives in Sheets and the form owner wants a no-code update plus Preflight.</td><td>The owner still needs to run and verify the update before respondents use the form.</td></tr>
+            <tr><td>Choice Sync</td><td>The list lives in Sheets and the form owner wants a no-code update plus Preflight.</td><td>The owner still needs to run and verify the update before respondents use the form.</td></tr>
           </tbody>
         </table>
       </div>
