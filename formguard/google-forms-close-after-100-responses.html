@@ -64,6 +64,8 @@
         .warn { margin-top:18px; padding:16px 18px; border-radius:18px; border:1px solid #edd8a7; background:var(--amber-soft); color:#7d5a00; font-size:.93rem; }
         .footer { margin-top:24px; text-align:center; color:var(--muted); font-size:.9rem; }
         @media (max-width:900px) { .hero,.grid { grid-template-columns:1fr; } h1 { font-size:2.05rem; max-width:none; } }
+        section a.cap-step { color:#b9c9ff !important; text-decoration:underline !important; text-underline-offset:.15em; }
+        section a.cap-step:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +83,7 @@
             <div>
                 <div class="eyebrow">Response limit</div>
                 <h1>Google Forms close after 100 responses</h1>
-                <p>Set a 100-response cap, write the closed-form message, and test the public form before launch.</p>
+                <p>To close registration at 100 responses, use the built-in limit in Google Forms. Want to keep taking requests after the last seat is filled? <a class="cap-step" href="google-forms-waitlist-after-capacity.html#seat-demo">Try the one-seat waitlist demo</a>.</p>
 
             </div>
             <aside class="video-card" aria-label="FormGuard public demo">
@@ -94,16 +96,16 @@
 
         <section class="section">
             <h2>Fast setup</h2>
-            <p class="lead">For a simple event, class, RSVP, or volunteer form, the setup is usually this direct.</p>
+            <p class="lead">Use this setup when everyone signs up for the same event. A response cap counts submissions, so it works best when each submission is for one person.</p>
             <ol class="steps">
-                <li>Open the Google Form you want to limit.</li>
-                <li>Set the response limit to 100.</li>
-                <li>Write a closed-form message that explains the form is full.</li>
-                <li>Add a waitlist link or contact email if late visitors still need a next step.</li>
-                <li>Enable owner notification so someone knows when the form closes.</li>
-                <li>Submit a small test form before sending the real public link.</li>
+                <li>Open the published form and click <strong>Published</strong> at the top right.</li>
+                <li>Select <strong>Set close date or response limit</strong>, then <strong>After a number of responses</strong>.</li>
+                <li>Enter <strong>100</strong>. The number must be higher than the responses already received.</li>
+                <li>Edit the closed-form message and save. If you close the main form, you can link to a separate waitlist form in that message.</li>
+                <li>Check the <a class="cap-step" href="https://support.google.com/docs/answer/139706?hl=en">Google Forms response settings</a> if the limit needs to change.</li>
+                <li>On a copy, try a limit of one. Submit one response, then reopen the respondent link and read the closed message.</li>
             </ol>
-            <div class="note">FormGuard packages this workflow into a Google Forms sidebar so the operator does not need to maintain an Apps Script trigger by hand.</div>
+            <div class="note">Running several sessions? A single cap cannot reserve places separately for each time slot. <a class="cap-step" href="test-google-forms-response-limit-before-launch.html#choice-quota">Test a limit for each session</a> with FormGuard on a copy.</div>
         </section>
         <section class="section">
             <h2>Good closed-form messages</h2>
