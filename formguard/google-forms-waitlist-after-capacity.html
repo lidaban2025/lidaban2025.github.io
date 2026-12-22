@@ -64,6 +64,12 @@
           document.getElementById('seat-status').textContent = release
             ? 'Sam moved up automatically. The organizer can now contact Sam.'
             : 'Alex has the seat again. Sam is first on the waiting list.';
+          if (release) {
+            try {
+              if (window.FormSuiteTrack) window.FormSuiteTrack.event('formguard_demo_promoted');
+              else (window.formsuiteTrackQueue ||= []).push({ name: 'formguard_demo_promoted' });
+            } catch { /* The demonstration works without analytics. */ }
+          }
         });
       </script>
 

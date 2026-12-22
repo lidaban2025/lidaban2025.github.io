@@ -321,8 +321,22 @@
     return landing;
   }
 
+  // Guide actions use a smaller contract than page and Marketplace events.
+  // No attribution parameters, clipboard contents, visitor IDs or third-party analytics.
+  function guideAction(name) {
+    if (!endpoint || !window.fetch || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+    var route = name === "formguard_template_copied" ? "event-registration-google-forms" : "google-forms-waitlist-after-capacity";
+    if (window.location.pathname.replace(/\.html$/, "") !== "/formguard/" + route) return;
+    var qa = navigator.webdriver === true || isQaSession();
+    window.fetch(endpoint, {
+      method: "POST", mode: "no-cors", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+      body: JSON.stringify({ event: name, product: "FormGuard", source: qa ? "codex_smoke_test" : "formsuite.dev" })
+    }).catch(function () {});
+  }
+
   function send(name, data) {
     if (!name) return;
+    if (name === "formguard_template_copied" || name === "formguard_demo_promoted") return guideAction(name);
     data = data || {};
     var attribution = attributionFromSearch(window.location.search);
     var referrer = referrerInfo();

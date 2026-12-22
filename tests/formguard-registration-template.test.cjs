@@ -42,7 +42,7 @@ test('The product page and quota builder link to the registration template', () 
 });
 
 const wording = preview.match(/<textarea readonly[^>]*>([^<]+)<\/textarea>/)[1].replaceAll('\r\n','\n');
-function textCopy(writeText) {
+function textCopy(writeText, window = {}) {
   const text = { value: wording, focus() { this.focused = true; }, select() { this.selected = true; } };
   const panel = { open: false, querySelector: () => text };
   const button = { hidden: true, addEventListener: (type, fn) => { button[type] = fn; } };
@@ -50,7 +50,7 @@ function textCopy(writeText) {
   const nodes = { 'template-text': panel, 'template-copy': button, 'template-copy-status': status, 'template-result': {} };
   const script = guide.match(/<script>\s*([\s\S]*?template-text[\s\S]*?)<\/script>/)[1];
   assert.doesNotMatch(script, /fetch\(|sendBeacon|localStorage|sessionStorage|innerHTML|readText\(/);
-  vm.runInNewContext(script, { document: { getElementById: id => nodes[id] }, navigator: { clipboard: { writeText } } });
+  vm.runInNewContext(script, { window, document: { getElementById: id => nodes[id] }, navigator: { clipboard: { writeText } } });
   return { text, panel, button, status };
 }
 
@@ -76,4 +76,34 @@ test('If clipboard access fails the wording is selected for manual copying', asy
   await button.click();
   assert.ok(panel.open && text.focused && text.selected);
   assert.match(status.textContent, /Copy the selected text/);
+});
+
+test('Only completed copies count, and the event carries no clipboard data', async () => {
+  const sent = [];
+  const host = { FormSuiteTrack: { event: (...args) => sent.push(args) } };
+  await textCopy(async () => { throw Error('denied'); }, host).button.click();
+  assert.equal(sent.length, 0);
+  await textCopy(async () => {}, host).button.click();
+  assert.deepEqual(sent, [['formguard_template_copied']]);
+  assert.ok(guide.indexOf('#seat-demo') < guide.indexOf('id="template-preview"'));
+});
+
+test('Seat release only counts promotion, not initial render or restoring the seat', () => {
+  const text = fs.readFileSync(path.join(__dirname, '../formguard/google-forms-waitlist-after-capacity.html'), 'utf8');
+  const code = text.split('<script>').find(s => s.trimStart().startsWith('const seatSwitch')).split('</script>')[0];
+  const nodes = {
+    'seat-switch': { addEventListener(type, fn) { this[type] = fn; } },
+    'seat-one': { dataset: { state: 'confirmed' } },
+    'seat-two': { dataset: { state: 'waiting' } },
+    'seat-status': {}
+  };
+  const sent = [];
+  vm.runInNewContext(code, { document: { getElementById: id => nodes[id] },
+    window: { FormSuiteTrack: { event(name) { sent.push(name); } } } });
+  assert.equal(sent.length, 0);
+  nodes['seat-switch'].click();
+  assert.equal(nodes['seat-two'].dataset.state, 'confirmed');
+  nodes['seat-switch'].click();
+  assert.equal(nodes['seat-two'].dataset.state, 'waiting');
+  assert.deepEqual(sent, ['formguard_demo_promoted']);
 });

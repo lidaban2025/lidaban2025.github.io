@@ -93,6 +93,7 @@
         <a class="btn btn-secondary" href="https://workspace.google.com/marketplace/app/formguard_response_limits_for_google_for/410120194423?utm_source=formsuite&amp;utm_medium=guide&amp;utm_campaign=formguard_install&amp;utm_content=event_registration">Install FormGuard free</a>
       </div>
       <div id="template-result" role="status"></div>
+      <p class="note">One seat, two requests? <a href="google-forms-waitlist-after-capacity.html#seat-demo">Try the one-seat demo</a> to see who moves up when someone cancels.</p>
       <div class="setup-handoff" data-setup="/formguard/test-google-forms-response-limit-before-launch">
         <span>Set up on a computer.</span>
         <button type="button" hidden>Copy setup link</button>
@@ -149,6 +150,10 @@ Paragraph</textarea>
           try {
             await navigator.clipboard.writeText(text.value);
             target.textContent = 'Text copied. Add each question separately in Google Forms.';
+            try {
+              if (window.FormSuiteTrack) window.FormSuiteTrack.event('formguard_template_copied');
+              else (window.formsuiteTrackQueue ||= []).push({ name: 'formguard_template_copied' });
+            } catch { /* The demonstration works without analytics. */ }
           } catch {
             textPanel.open = true;
             text.focus();
@@ -177,7 +182,7 @@ Paragraph</textarea>
         <li><strong>Check the last seat.</strong> Publish a practice copy to a test audience only. Submit one fictional Monday response. Allow the rule to run. Open a fresh respondent link and check that only Tuesday remains.</li>
         <li><strong>Prepare the real signup.</strong> Use a fresh copy with no test responses. Repeat the quota setup, review who can respond, then publish the form and share its respondent link.</li>
       </ol>
-      <p class="note">Two people can request the last seat at the same time. <a href="google-forms-waitlist-after-capacity.html#seat-demo">Try the one-seat demo</a> to see how a cancellation changes the list. The organizer confirms attendance.</p>
+      <p class="note">Two people can request the last seat at the same time. The organizer confirms attendance.</p>
     </section>
     <section class="section"><h2>Limits to configure</h2><table class="table"><thead><tr><th>Control</th><th>Why it matters</th><th>FormGuard angle</th></tr></thead><tbody><tr><td>Response limit</td><td>Closes the form after the total you set. Concurrent submissions can still exceed it.</td><td>Close the form when event capacity is reached.</td></tr><tr><td>Choice quota</td><td>Limits one session or ticket type after submit. It is not a guarantee against overfilling.</td><td>Limit each option separately.</td></tr><tr><td>Notifications</td><td>Organizer should not watch Sheets all day.</td><td>Send owner alerts for new responses.</td></tr><tr><td>Closed message</td><td>Late users need a clear next step.</td><td>Show waitlist or contact instructions.</td></tr></tbody></table></section>
 
